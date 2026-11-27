@@ -1,13 +1,37 @@
 /**
- * citations.js - Real-time Citation Synchronizer and Interactive Counter
+ * citations.js - Real-time Citation Synchronizer, Interactive Counter & BibTeX Copy
  * Connects publications.html with Google Scholar metrics and open academic APIs (OpenAlex).
  */
+
+const BIBTEX_ENTRIES = {
+    oceaneng: `@article{jadhav2023collision,
+  title={Collision avoidance for autonomous surface vessels using novel artificial potential fields},
+  author={Jadhav, Aditya Kailas and Pandi, Anantha Raj and Somayajula, Abhilash},
+  journal={Ocean Engineering},
+  volume={288},
+  pages={116011},
+  year={2023},
+  publisher={Elsevier},
+  doi={10.1016/j.oceaneng.2023.116011}
+}`,
+    omae: `@inproceedings{deogaonkar2023data,
+  title={Data Driven Identification of Ship Maneuvering Coefficients},
+  author={Deogaonkar, V. V. and Jadhav, A. K. and Ramachandran, K. and Somayajula, A. S.},
+  booktitle={Proceedings of the ASME 2023 42nd International Conference on Ocean, Offshore and Arctic Engineering},
+  volume={5},
+  pages={V005T06A050},
+  year={2023},
+  organization={ASME},
+  doi={10.1115/OMAE2023-104644}
+}`
+};
 
 document.addEventListener('DOMContentLoaded', () => {
     const totalCitationsEl = document.getElementById('total-citations-val');
     const hIndexEl = document.getElementById('h-index-val');
     const i10IndexEl = document.getElementById('i10-index-val');
     const syncStatusEl = document.getElementById('citation-sync-status');
+    const lastUpdatedEl = document.getElementById('last-updated');
 
     // Number counting animation helper
     function animateCounter(element, target, duration = 1200) {
@@ -22,7 +46,6 @@ document.addEventListener('DOMContentLoaded', () => {
         function update(currentTime) {
             const elapsed = currentTime - startTime;
             const progress = Math.min(elapsed / duration, 1);
-            // Ease-out cubic easing
             const easeOut = 1 - Math.pow(1 - progress, 3);
             const current = Math.floor(start + (target - start) * easeOut);
             element.textContent = current;
@@ -78,9 +101,16 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             }
 
-            if (syncStatusEl && data.last_updated) {
+            if (data.last_updated) {
                 const dateObj = new Date(data.last_updated);
-                syncStatusEl.textContent = `Google Scholar Sync • ${dateObj.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}`;
+                if (!Number.isNaN(dateObj.getTime())) {
+                    if (syncStatusEl) {
+                        syncStatusEl.textContent = `Google Scholar Sync • ${dateObj.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}`;
+                    }
+                    if (lastUpdatedEl) {
+                        lastUpdatedEl.textContent = `Last Updated: ${dateObj.toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}`;
+                    }
+                }
             }
 
             // 2. Concurrently check live open academic APIs (OpenAlex) for real-time increments
@@ -106,8 +136,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 .then(alexWork => {
                     const alexCount = alexWork.cited_by_count || 0;
                     const cachedCount = (cachedData.papers && cachedData.papers[item.doi]) ? cachedData.papers[item.doi].citations : 0;
-                    
-                    // If OpenAlex detected higher citations than cached
+
                     if (alexCount > cachedCount) {
                         updatePaperBadge(item.badgeId, alexCount);
                         extraCitations += (alexCount - cachedCount);
@@ -117,11 +146,47 @@ document.addEventListener('DOMContentLoaded', () => {
                 .finally(() => {
                     checksCompleted++;
                     if (checksCompleted === dois.length && extraCitations > 0 && totalCitationsEl) {
-                        const newTotal = (cachedData.total_citations || 51) + extraCitations;
+                        const newTotal = (cachedData.total_citations || 53) + extraCitations;
                         animateCounter(totalCitationsEl, newTotal);
                     }
                 });
         });
     }
-});
 
+    // 3. One-click Copy BibTeX buttons
+    async function copyToClipboard(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+            return;
+        }
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+    }
+
+    document.querySelectorAll('.bibtex-btn[data-bibtex-id]').forEach(btn => {
+        const defaultMarkup = btn.innerHTML;
+        btn.addEventListener('click', async () => {
+            const key = btn.getAttribute('data-bibtex-id');
+            const bibtex = BIBTEX_ENTRIES[key];
+            if (!bibtex) return;
+            try {
+                await copyToClipboard(bibtex);
+                btn.classList.add('copied');
+                btn.innerHTML = '<i class="bi bi-check2 me-1" aria-hidden="true"></i> Copied!';
+                window.setTimeout(() => {
+                    btn.classList.remove('copied');
+                    btn.innerHTML = defaultMarkup;
+                }, 2000);
+            } catch (err) {
+                console.warn('BibTeX copy failed:', err);
+            }
+        });
+    });
+});

@@ -2,7 +2,7 @@
 <html lang="en">
     <head>
         <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         
         <!-- Google tag (gtag.js) -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-84NB9NQ1V9"></script>
@@ -14,32 +14,31 @@
             gtag('config', 'G-84NB9NQ1V9');
         </script>
 
-        <title>COLREGs Compliant Cooperative Autonomy for Collision Avoidance | Aditya Kailas Jadhav</title>
-        <meta name="description" content="Dual degree research on COLREGs compliant cooperative collision avoidance and path planning for autonomous surface vessels by Aditya Kailas Jadhav.">
+        <title>Collision Avoidance for Autonomous Surface Vessels Using Novel Artificial Potential Fields | Aditya Kailas Jadhav</title>
+        <meta name="description" content="Research on COLREGs-compliant collision avoidance for autonomous surface vessels using a novel Modified Sink-Vortex harmonic Artificial Potential Field framework published in Ocean Engineering.">
         <meta name="author" content="Aditya Kailas Jadhav">
         <link rel="canonical" href="https://adityajadhav99.github.io/research/ddp.html">
 
         <!-- Open Graph Meta Tags -->
         <meta property="og:type" content="article">
         <meta property="og:site_name" content="Aditya Kailas Jadhav">
-        <meta property="og:title" content="COLREGs Compliant Cooperative Autonomy for Collision Avoidance">
-        <meta property="og:description" content="Dual degree research on COLREGs compliant cooperative collision avoidance and path planning for autonomous surface vessels.">
+        <meta property="og:title" content="Collision Avoidance for Autonomous Surface Vessels Using Novel Artificial Potential Fields">
+        <meta property="og:description" content="Novel Modified Sink-Vortex harmonic Artificial Potential Field framework for COLREGs-compliant static and dynamic collision avoidance, published in Ocean Engineering (2023).">
         <meta property="og:url" content="https://adityajadhav99.github.io/research/ddp.html">
-        <meta property="og:image" content="https://adityajadhav99.github.io/images/colregs.jpg">
+        <meta property="og:image" content="https://adityajadhav99.github.io/images/apf-static-comparison.png">
 
         <!-- Twitter Card Meta Tags -->
         <meta name="twitter:card" content="summary_large_image">
-        <meta name="twitter:title" content="COLREGs Compliant Cooperative Autonomy for Collision Avoidance">
-        <meta name="twitter:description" content="Dual degree research on COLREGs compliant cooperative collision avoidance and path planning for autonomous surface vessels.">
-        <meta name="twitter:image" content="https://adityajadhav99.github.io/images/colregs.jpg">
+        <meta name="twitter:title" content="Collision Avoidance for Autonomous Surface Vessels Using Novel Artificial Potential Fields">
+        <meta name="twitter:description" content="Novel Modified Sink-Vortex harmonic Artificial Potential Field framework for COLREGs-compliant static and dynamic collision avoidance, published in Ocean Engineering (2023).">
+        <meta name="twitter:image" content="https://adityajadhav99.github.io/images/apf-static-comparison.png">
 
         <!-- Favicon -->
-        <link rel="shortcut icon" type="image/png" href="../images/Aditya1.png">
+        <link rel="icon" type="image/png" href="../images/favicon.png">
 
         <!-- CSS Framework & Icons -->
-        <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css" integrity="sha384-9aIt2nRpC12Uk9gS9baDl411NQApFmC26EwAOH8WgZl5MYYxFfc+NcPb1dKGj7Sk" crossorigin="anonymous">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
         <link rel="stylesheet" href="../css/styles.css">
         <link rel="stylesheet" href="../css/image_centering.css">
     </head>
@@ -47,15 +46,30 @@
     <body>
         <a href="#main-content" class="skip-link">Skip to main content</a>
 
-        <!-- Header Landmark -->
+        <!-- PARTIAL:HEADER:START -->
         <header class="site-header container">
             <div class="row align-items-center">
-                <div class="col-12 col-md-8 text-center text-md-left">
+                <div class="col-12 col-md-7 text-center text-md-start">
                     <p class="site-title mb-1"><a href="../index.html" class="text-white text-decoration-none">Aditya Kailas Jadhav</a></p>
                     <p class="site-subtitle">Specialist at ZF Group &bull; IDDD Robotics &amp; B.Tech Naval Architecture, IIT Madras</p>
                 </div>
-                <div class="col-12 col-md-4 text-center text-md-right mt-3 mt-md-0">
-                    <img src="../images/IIT_Madras_Logo.svg.png" alt="Indian Institute of Technology Madras Logo" class="institution-logo" width="200" height="75" loading="eager" decoding="async">
+                <div class="col-12 col-md-5 text-center text-md-end mt-3 mt-md-0">
+                    <div class="header-affiliations" aria-label="Affiliations">
+                        <span class="affiliation-chip affiliation-chip--industry">
+                            <i class="bi bi-gear-wide-connected" aria-hidden="true"></i>
+                            <span class="affiliation-chip-text">
+                                <strong>ZF Group</strong>
+                                <small>Vehicle Motion Control</small>
+                            </span>
+                        </span>
+                        <span class="affiliation-chip affiliation-chip--academic">
+                            <i class="bi bi-mortarboard-fill" aria-hidden="true"></i>
+                            <span class="affiliation-chip-text">
+                                <strong>IIT Madras</strong>
+                                <small>Robotics &amp; Naval Arch.</small>
+                            </span>
+                        </span>
+                    </div>
                 </div>
             </div>
 
@@ -71,67 +85,114 @@
                 </div>
             </nav>
         </header>
+        <!-- PARTIAL:HEADER:END -->
 
         <!-- Main Content Landmark -->
         <main id="main-content" class="container">
             <div class="row">
                 <div class="col-12">
                     <nav aria-label="breadcrumb" class="mb-3">
-                        <a href="../research.html" class="text-decoration-none small font-weight-bold text-muted">
+                        <a href="../research.html" class="text-decoration-none small fw-bold text-muted">
                             <i class="bi bi-arrow-left me-1" aria-hidden="true"></i> Back to Research
                         </a>
                     </nav>
 
                     <article class="content-card">
-                        <h1 class="h2 font-weight-bold text-center text-dark pt-2 pb-3">COLREGs Compliant Cooperative Autonomy for Collision Avoidance</h1>
-                        <p>
-                            Due to ever increasing demands of humanity, transport through waterways has
-                            rapidly grown and inter-continental trades have become frequent in the recent years.
-                            An effect of this is the increased traffic in the waterways. And as a result, this
-                            has given rise to more frequent accidents and ship collision, which leads to a huge
-                            financial loss. Errors in human decision-making is a major cause of accidents in the
-                            maritime industry. Maritime accident investigations elaborate that around <b>80% of
-                            marine accidents are caused by human failure</b>. Through autonomy occurrence of
-                            such events can be minimized. This is one of the major reasons why autonomy has
-                            been under consideration in the maritime frontier. For multiple ships traveling in the
-                            waters, the COLREGs has specified a certain set of rules to be followed meticulously
-                            to avoid any sort of accidents. In this project, we aim to study a way in which two ships
-                            that are in a collision course can avoid it by co-operatively interacting with each
-                            other.
-                        </p>                        
-                        
-                        <figure class="center my-4 text-center">
-                            <div class="image-container" style="max-width: 600px;">
-                                <img src="../images/colregs.jpg" width="550" height="236" alt="COLREGs Rules Diagram and vessel trajectories" loading="lazy" decoding="async">
+                        <h1 class="h2 fw-bold text-center text-dark pt-2 pb-3">Collision Avoidance for Autonomous Surface Vessels Using Novel Artificial Potential Fields</h1>
+
+                        <div class="published-callout">
+                            <p class="published-callout-text">
+                                <i class="bi bi-journal-check me-1 text-primary" aria-hidden="true"></i>
+                                <strong>Published in <i>Ocean Engineering</i> (2023):</strong> Vol. 288, Part 2, 116011 &bull; Pergamon / Elsevier
+                            </p>
+                            <div class="published-callout-actions">
+                                <a href="../publications.html#paper-oceaneng" class="btn btn-sm btn-primary">Citation &amp; BibTeX</a>
+                                <a href="https://doi.org/10.1016/j.oceaneng.2023.116011" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-primary">
+                                    DOI <i class="bi bi-box-arrow-up-right ms-1" aria-hidden="true"></i>
+                                </a>
+                                <a href="https://arxiv.org/abs/2310.05567" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-secondary">
+                                    arXiv Preprint <i class="bi bi-box-arrow-up-right ms-1" aria-hidden="true"></i>
+                                </a>
                             </div>
-                            <figcaption>COLREGs Rules</figcaption> 
+                        </div>
+
+                        <h2 class="h4 fw-bold text-dark mt-2">Motivation &amp; GNC Architecture</h2>
+                        <p>
+                            Growing maritime traffic has made waterway congestion and vessel collisions a major safety and economic concern, with accident investigations attributing roughly <b>80% of marine incidents to human error</b>. While autonomous surface vessels (ASVs) offer a pathway to safer navigation, real-world collision avoidance planners must remain computationally lightweight, produce dynamically feasible paths for under-actuated single-screw ships, and strictly adhere to the International Regulations for Preventing Collisions at Sea (<b>COLREGs</b>).
+                        </p>
+                        <p>
+                            In this work—published in <i>Ocean Engineering</i>—we integrated a reactive Artificial Potential Field (APF) guidance module with an Integral Line-of-Sight (ILOS) path-following law and a Proportional-Derivative (PD) heading controller acting on an MMG-modeled vessel. Outside a safe interaction radius (&rho;(x, y) &gt; R<sub>safe</sub> = 15L), the vessel follows its nominal waypoint track using ILOS guidance; once an obstacle enters R<sub>safe</sub>, control smoothly switches to the reactive APF guidance law to compute collision-free desired headings (&psi;<sub>d</sub>).
+                        </p>
+
+                        <figure class="center my-4 text-center">
+                            <div class="image-container" style="max-width: 720px;">
+                                <img src="../images/apf-gnc-architecture.png" width="1572" height="898" alt="Guidance, Navigation, and Control block diagram switching between ILOS path following and reactive APF guidance" loading="lazy" decoding="async">
+                            </div>
+                            <figcaption>Guidance, Navigation, and Control (GNC) architecture switching between ILOS path following and reactive APF guidance</figcaption>
                         </figure>
 
-                        <p class="mt-3">
-                            The project aims to implement COLREGS rules in 
-                            a situation where multiple vessels are in a collision course with each other. The
-                            first objective would be to formulate the path planning algorithm considering the
-                            static obstacles (for e.g. shore, beach, etc.) which generates a path that is collision
-                            free. The path planning algorithm must be chosen considering its effectiveness in
-                            the maritime environment. As single-screwed ships are under-actuated, the path
-                            generated must be dynamically feasible for the vessel to follow. Once the path is
-                            generated, any standard controller (for e.g. PID) can be implemented to perform
-                            path following of the vessel.  
+                        <h2 class="h4 fw-bold text-dark mt-4">Novel Harmonic &amp; Modified Sink-Vortex APF</h2>
+                        <p>
+                            Traditional <b>Inverse Square APFs</b> often suffer from local minima, severe oscillatory rudder commands, and delayed avoidance turns because the attractive goal gradient overpowers nearby repulsive gradients—leading to collisions when an obstacle lies directly along the vessel's nominal path.
                         </p>
-                        <p class="mt-3">
-                            The next major task would be to solve the problem of dynamic obstacles (for e.g.
-                            other vessels) and generate a path which is collision free. In this case, another ship
-                            will be considered as a dynamic obstacle moving with a constant velocity. The goal
-                            would be to successfully avoid the other ship while at the same time conforming to the rules of the COLREGS. Later
-                            on, the co-operative aspect of the problem (i.e. multiple vessels communicating with
-                            each other) can be implemented.
+                        <p>
+                            To overcome these issues, we formulated potential fields using <b>harmonic functions</b>—combining a hydrodynamic <b>sink</b> at the goal waypoint with a <b>vortex</b> centered on each obstacle—whose gradients naturally decay away from the singularities so closer threats dominate maneuvering decisions. Because a pure sink-vortex field can still stall when an obstacle aligns directly between the ship and its goal, we introduced a <b>Modified Sink-Vortex APF</b> that adjusts the vortex orientation relative to the vessel-obstacle line, guaranteeing early, smooth starboard avoidance without local-minima traps.
                         </p>
+
+                        <figure class="center my-4 text-center">
+                            <div class="image-container" style="max-width: 720px;">
+                                <img src="../images/apf-static-comparison.png" width="1743" height="848" alt="Static obstacle avoidance trajectory comparison between Modified Vortex APF, Vortex APF, and Inverse Square APF" loading="lazy" decoding="async">
+                            </div>
+                            <figcaption>Static obstacle avoidance comparison: Modified Sink-Vortex APF vs. standard Vortex APF and traditional Inverse Square APF</figcaption>
+                        </figure>
+
+                        <h2 class="h4 fw-bold text-dark mt-4">Dynamic Obstacles &amp; COLREGs Compliance</h2>
+                        <p>
+                            By formulating the modified vortex field using the <b>relative velocity</b> between the own ship and target vessels, the method extends seamlessly to moving ships while satisfying COLREGs <b>by construction</b> across <b>Overtaking (Rule 13)</b>, <b>Head-On (Rule 14)</b>, and <b>Crossing (Rule 15)</b> encounters.
+                        </p>
+                        <p>
+                            Unlike kinematic approaches such as Velocity Obstacles (VO) that assume instantaneous heading or speed changes, the Modified Sink-Vortex APF triggers gradual starboard maneuvers well within R<sub>safe</sub>, keeping commanded rudder angles smooth and physically realizable—even in scenarios with conflicting COLREG responsibilities or narrow waterway channels.
+                        </p>
+
+                        <figure class="center my-4 text-center">
+                            <div class="image-container" style="max-width: 640px;">
+                                <img src="../images/apf-colregs-encounters.png" width="1534" height="1926" alt="Dynamic obstacle avoidance trajectories using Modified Sink-Vortex APF in overtaking, head-on, and crossing COLREGs situations" loading="lazy" decoding="async">
+                            </div>
+                            <figcaption>Dynamic collision avoidance trajectories under Modified Sink-Vortex APF across (a) Overtaking, (b) Head-On, and (c) Crossing COLREGs encounters</figcaption>
+                        </figure>
+
+                        <h2 class="h4 fw-bold text-dark mt-4">Monte Carlo Statistical Validation</h2>
+                        <p>
+                            To evaluate robustness under realistic traffic congestion, we conducted large-scale <b>Monte Carlo simulations</b> across five increasingly dense environments—scaling up to <b>4 static obstacles and 9 dynamic vessels</b> navigating simultaneously.
+                        </p>
+                        <p>
+                            Across all congestion tiers, the Modified Sink-Vortex APF consistently outperformed both the traditional Inverse Square APF and the Velocity Obstacle (VO) baseline: achieving <b>&gt;99% collision-free success</b> in low-to-moderate traffic and <b>~97% success</b> in the densest 4+9 environment (compared to ~91% for Inverse Square APF and ~84% for VO), while delivering <b>10&ndash;30% faster time-to-goal</b>, substantially lower cross-track error, and minimal per-step computational cost compared to VO.
+                        </p>
+
+                        <div class="row mt-4">
+                            <div class="col-md-6 mb-3">
+                                <figure class="center h-100">
+                                    <div class="image-container">
+                                        <img src="../images/apf-congested-scenario.png" width="1192" height="902" alt="Monte Carlo multi-vessel collision avoidance simulation with 4 static and 9 dynamic obstacles" loading="lazy" decoding="async">
+                                    </div>
+                                    <figcaption>Sample congested Monte Carlo trial (4 static + 9 dynamic vessels)</figcaption>
+                                </figure>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <figure class="center h-100">
+                                    <div class="image-container">
+                                        <img src="../images/research-paper.png" width="967" height="738" alt="Mean collision-avoidance success rate comparison across five congestion levels" loading="lazy" decoding="async">
+                                    </div>
+                                    <figcaption>Mean success rate across congestion tiers vs. Inverse Square APF and Velocity Obstacle</figcaption>
+                                </figure>
+                            </div>
+                        </div>
                     </article>
                 </div>
             </div>
         </main>
 
-        <!-- Footer Landmark -->
+        <!-- PARTIAL:FOOTER:START -->
         <footer class="site-footer">
             <div class="container text-center">
                 <div class="mb-3">
@@ -140,14 +201,10 @@
                     <a href="https://scholar.google.com/citations?user=gYYQk30AAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Google Scholar Publications"><svg class="bi bi-google-scholar" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg></a>
                     <a href="mailto:jadhav.aditya127@gmail.com" class="footer-social-link" aria-label="Send Email"><i class="bi bi-envelope-fill" aria-hidden="true"></i></a>
                 </div>
-                <p class="mb-1">&copy; 2025 Aditya Kailas Jadhav. All rights reserved.</p>
-                <p class="small text-muted mb-0"><a href="#main-content">Back to top &uarr;</a></p>
+                <p class="mb-1">&copy; 2026 Aditya Kailas Jadhav. All rights reserved.</p>
+                <p class="small mb-0"><a href="#main-content">Back to top &uarr;</a></p>
             </div>
         </footer>
-
-        <!-- Scripts -->
-        <script src="https://code.jquery.com/jquery-3.4.1.slim.min.js" integrity="sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n" crossorigin="anonymous"></script>
-        <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
-        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js" integrity="sha384-OgVRvuATP1z7JjHLkuOU7Xw704+h835Lr+6QL9UvYjZE3Ipu6Tp75j7Bh/kR0JKI" crossorigin="anonymous"></script>
+        <!-- PARTIAL:FOOTER:END -->
     </body>
 </html>

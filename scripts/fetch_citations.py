@@ -10,7 +10,7 @@ import os
 import re
 import sys
 import urllib.request
-from datetime import datetime
+from datetime import datetime, timezone
 
 SCHOLAR_USER_ID = "gYYQk30AAAAJ"
 SCHOLAR_URL = f"https://scholar.google.com/citations?user={SCHOLAR_USER_ID}&hl=en"
@@ -154,7 +154,7 @@ def main():
             del papers_data[doi]["default_cites"]
 
     updated_record = {
-        "last_updated": datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "last_updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "author": "Aditya Kailas Jadhav",
         "scholar_user_id": SCHOLAR_USER_ID,
         "scholar_profile_url": SCHOLAR_URL,
