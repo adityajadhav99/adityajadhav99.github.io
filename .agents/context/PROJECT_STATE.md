@@ -1,0 +1,69 @@
+# Project State Dashboard
+
+**Repository**: `adityajadhav99/adityajadhav99.github.io` (`d:\website`)  
+**Last Updated**: 2026-11-27  
+**Active Working Branch**: `feature/ui-ux-seo-optimization`  
+**Live Production Branch**: `master` (still at Oct 2025 commit `43bdf59` — awaiting Phase 3/4 release merge)
+
+---
+
+## Branch Inventory
+
+| Branch | Status | Notes |
+| :--- | :--- | :--- |
+| `feature/ui-ux-seo-optimization` | **Active (HEAD)** | Modern UI/UX, SEO, live citation sync, Bootstrap 5.3 CSS-only, Antigravity agent workspace, and GitHub Actions Pages workflow. |
+| `master` | **Live / Stale** | Currently serves the Oct 2025 site (`43bdf59`). Ready to update once user approves deployment. |
+| `origin/feature/personal-life` | **Deferred (DO NOT MERGE)** | Contains incomplete `journey.html` + gallery (~24.5 MB). Explicitly deferred by user; also contains wrong timeline dates (2017/2022 instead of 2018/2023) and unverified essays. |
+| `task/navbar-update`, `task/update-projects-page`, old `origin/task/*`, `refs/stash` | **Obsolete** | Legacy 2025 task branches and stashes slated for cleanup in Phase 4. |
+
+---
+
+## Page & Component Status Matrix
+
+| File | Nav Key | Status | Notes |
+| :--- | :--- | :--- | :--- |
+| `index.html` | `home` | Current | Bio, 3-pillar Highlights strip, MATSYA video, Hobbies, dynamic `#contact-card`. |
+| `profile.html` | `profile` | Current | Brief ZF highlight + MAV Lab experience, Education & TA, Core Competencies, Résumé PDF embed, 2-col Coursework grid. |
+| `competitions.html` | `competitions` | Current | VRX 5th globally (+ technical highlights) & OCEANS 2022 1st prize. |
+| `research.html` | `research` | Current | Research overview + 3 research cards (Novel APF Collision Avoidance, KCS Waypoint Tracking, SysID). |
+| `research/ddp.html` | `research` | Current | Novel Modified Sink-Vortex APF collision avoidance revamp with 5 paper figures (`arXiv:2310.05567` / *Ocean Engineering* 2023 callout). |
+| `research/sysid.html` | `research` | Current | Completed past/present summary + ASME OMAE 2023 published callout. |
+| `publications.html` | `publications` | Current | Live Scholar metrics (`data/citations.json` + OpenAlex), Copy BibTeX buttons, research cross-links & arXiv link. |
+| `projects.html` | `projects` | Deferred by User | Yellow "not actively maintained" banner intentionally preserved for future overhaul. |
+| `projects/kcs_project.html` | `projects` | Synced Only | Bootstrap 5.3 + shared header/footer; content left as-is for future Projects update. |
+| `projects/kcs_waypoint_tracking.html` | `research` | Synced + Typo Fix | Fixed `simlation` -> `simulation`; nav highlights `Research`, breadcrumb links to `research.html`. |
+| `projects/gazebo_3rs.html` | `projects` | Synced Only | Bootstrap 5.3 + shared header/footer. |
+| `projects/cybership_guidance.html` | `projects` | Deferred Stub | Stub text intentionally preserved until Projects overhaul. |
+| `projects/puma_kinematics.html` | `projects` | Deferred Stub | Stub text intentionally preserved until Projects overhaul. |
+| `404.html` | `none` | Current | Custom styled 404 page using shared header/footer. |
+| `contact-details/contact-card.html` | N/A | Current | Updated headshot `images/aditya-profile.jpg`; phone number removed; Email, LinkedIn, GitHub, Google Scholar only; BS5 utilities fixed. |
+
+---
+
+## Architectural Decision Records (ADRs)
+
+1. **Bootstrap 5.3.3 CSS-Only (No jQuery / Font Awesome / Bootstrap JS)**: Eliminated 4 unused external library requests and fixed broken BS5 utility classes (`me-*`, `gap-2`, `text-start`, `rounded-4`) present across 11 files under Bootstrap 4.5.
+2. **Static Partial Sync via Python (`_partials/` + `scripts/sync_partials.py`)**: Keeps 100% zero-JS-flash static HTML for GitHub Pages and SEO while ensuring `<header>` and `<footer>` stay identical across all 14 HTML files.
+3. **Dual-Affiliation Header Lockup**: Replaced the 1200×1200 IIT Madras PNG logo in the global header with compact glassmorphic **ZF Group** and **IIT Madras** badges, preserving IIT Madras prominence inside bio/education content.
+4. **GitHub Actions Pages Workflow (`.github/workflows/deploy-pages.yml`)**: Publishes only public website assets into `_site/` so `AGENTS.md`, `.agents/`, `_partials/`, and `scripts/` remain version-controlled in git without being served as live site URLs.
+5. **Public Privacy Guardrail**: Personal phone number removed from public HTML (`contact-card.html`); ZF Group descriptions restricted to brief high-level summaries.
+
+---
+
+## Open Backlog
+
+### Phase 3 (Next — Performance & Media Optimization)
+- Convert massive animated GIFs (`wp_tracking.gif` 19.78 MB, `kcs_CAD_model.gif` 6.00 MB, `as5570_final.gif` 3.29 MB) to MP4/WebM HTML5 `<video controls loading="lazy" autoplay loop muted playsinline preload="metadata">` with `prefers-reduced-motion` support and `IntersectionObserver` fallback.
+- Compress oversized PNGs (`oceans22_certificate.png` 1.65 MB, `vrx_team.png` 1.46 MB) to WebP/JPEG and align all `width`/`height` HTML attributes with true asset dimensions.
+- Delete ~12 MB of unreferenced dead assets (`images/vrx_team.HEIC`, `images/guidance_eps.eps`, `videos/as5570_tracking.gif`, `images/VRX_sample_image.png`, `images/resume_ss.png`, `images/IIT-M logo.png`, `images/IITM_Logo.jpg`, `images/KVLCC.jpg`, `pdf/robo.pdf`, and `images/IIT_Madras_Logo.svg.png` if no longer referenced).
+
+### Phase 4 (Deployment & Git Cleanup)
+- Merge finalized `feature/ui-ux-seo-optimization` branch into `master`.
+- In GitHub Repository Settings -> Pages, switch **Source** from *Deploy from a branch* to **GitHub Actions** so `.github/workflows/deploy-pages.yml` handles publishing.
+- Trigger `.github/workflows/update-citations.yml` via `workflow_dispatch` on `master` to verify automated Scholar sync.
+- Prune obsolete 2025 branches (`task/navbar-update`, `task/update-projects-page`, old remote `task/*`) and old stashes.
+
+### Future / User Action Items
+- **User TODO**: Update `pdf/CV_Aditya_Jadhav.pdf` title from *Senior Engineer* to *Specialist* (and optionally remove the student-era MAV Lab page footer).
+- **Projects Overhaul** (later): Expand `projects/cybership_guidance.html` and `projects/puma_kinematics.html`, and remove the yellow maintenance alert on `projects.html`.
+- **Journey Page** (optional, later): If `journey.html` is revisited, fix timeline dates from `PROFILE_FACTS.md`, compress gallery photos, replace Bootstrap/jQuery modals with `<dialog closedby="any">`, and author essays in Aditya's own voice.
