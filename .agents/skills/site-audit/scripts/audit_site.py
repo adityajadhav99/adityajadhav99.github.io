@@ -22,7 +22,9 @@ SITE_BASE_URL = "https://adityajadhav99.github.io"
 IGNORE_DIRS = {".git", "_site", ".agents", "_partials"}
 ASSET_DIRS = ("images", "videos", "pdf", "js")
 MAX_BYTES_AGENTS_MD = 24000
-WARN_ASSET_BYTES = 500 * 1024
+WARN_IMAGE_BYTES = 500 * 1024
+WARN_VIDEO_BYTES = 2 * 1024 * 1024
+VIDEO_EXTENSIONS = {".mp4", ".webm"}
 
 # Bootstrap 4 legacy classes that must not exist in HTML class attributes
 BS4_CLASS_PATTERN = re.compile(
@@ -336,7 +338,8 @@ def audit() -> tuple[list[str], list[str]]:
                 continue
             rel_asset = item.relative_to(ROOT).as_posix()
             size = item.stat().st_size
-            if size > WARN_ASSET_BYTES:
+            size_limit = WARN_VIDEO_BYTES if item.suffix.lower() in VIDEO_EXTENSIONS else WARN_IMAGE_BYTES
+            if size > size_limit:
                 warnings.append(f"Large asset ({size / (1024 * 1024):.2f} MB): {rel_asset}")
             if item.resolve() not in referenced_files:
                 warnings.append(f"Unreferenced asset ({size / 1024:.1f} KB): {rel_asset}")

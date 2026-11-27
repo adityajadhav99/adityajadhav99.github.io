@@ -11,8 +11,8 @@
 
 | Branch | Status | Notes |
 | :--- | :--- | :--- |
-| `feature/ui-ux-seo-optimization` | **Active (HEAD)** | Modern UI/UX, SEO, live citation sync, Bootstrap 5.3 CSS-only, Antigravity agent workspace, and GitHub Actions Pages workflow. |
-| `master` | **Live / Stale** | Currently serves the Oct 2025 site (`43bdf59`). Ready to update once user approves deployment. |
+| `feature/ui-ux-seo-optimization` | **Active (HEAD)** | Phases 1–3 complete (UI/UX, SEO, live citations, Bootstrap 5.3 CSS-only, APF revamp, media optimization, agent workspace, GitHub Actions Pages workflow); pushed for PR into `master`. |
+| `master` | **Live / Awaiting PR Merge** | Currently serves the Oct 2025 site (`43bdf59`). Ready for Pull Request review, merge, and GitHub Actions Pages deployment. |
 | `origin/feature/personal-life` | **Deferred (DO NOT MERGE)** | Contains incomplete `journey.html` + gallery (~24.5 MB). Explicitly deferred by user; also contains wrong timeline dates (2017/2022 instead of 2018/2023) and unverified essays. |
 | `task/navbar-update`, `task/update-projects-page`, old `origin/task/*`, `refs/stash` | **Obsolete** | Legacy 2025 task branches and stashes slated for cleanup in Phase 4. |
 
@@ -24,16 +24,16 @@
 | :--- | :--- | :--- | :--- |
 | `index.html` | `home` | Current | Bio, 3-pillar Highlights strip, MATSYA video, Hobbies, dynamic `#contact-card`. |
 | `profile.html` | `profile` | Current | Brief ZF highlight + MAV Lab experience, Education & TA, Core Competencies, Résumé PDF embed, 2-col Coursework grid. |
-| `competitions.html` | `competitions` | Current | VRX 5th globally (+ technical highlights) & OCEANS 2022 1st prize. |
-| `research.html` | `research` | Current | Research overview + 3 research cards (Novel APF Collision Avoidance, KCS Waypoint Tracking, SysID). |
+| `competitions.html` | `competitions` | Current | VRX 5th globally (+ technical highlights) & OCEANS 2022 1st prize; compressed JPEG photos (`vrx_team.jpg`, `oceans22_certificate.jpg`). |
+| `research.html` | `research` | Current | Research overview + 3 research cards (Novel APF Collision Avoidance, lazy HTML5 `<video>` Waypoint Tracking, SysID). |
 | `research/ddp.html` | `research` | Current | Novel Modified Sink-Vortex APF collision avoidance revamp with 5 paper figures (`arXiv:2310.05567` / *Ocean Engineering* 2023 callout). |
 | `research/sysid.html` | `research` | Current | Completed past/present summary + ASME OMAE 2023 published callout. |
 | `publications.html` | `publications` | Current | Live Scholar metrics (`data/citations.json` + OpenAlex), Copy BibTeX buttons, research cross-links & arXiv link. |
-| `projects.html` | `projects` | Deferred by User | Yellow "not actively maintained" banner intentionally preserved for future overhaul. |
-| `projects/kcs_project.html` | `projects` | Synced Only | Bootstrap 5.3 + shared header/footer; content left as-is for future Projects update. |
-| `projects/kcs_waypoint_tracking.html` | `research` | Synced + Typo Fix | Fixed `simlation` -> `simulation`; nav highlights `Research`, breadcrumb links to `research.html`. |
+| `projects.html` | `projects` | Deferred by User | Yellow "not actively maintained" banner intentionally preserved; CyberShip card upgraded to HTML5 `<video>`. |
+| `projects/kcs_project.html` | `projects` | Synced + Video | Bootstrap 5.3 + shared header/footer + lazy HTML5 `<video>` CAD clip; copy kept for future Projects update. |
+| `projects/kcs_waypoint_tracking.html` | `research` | Synced + Video | Fixed `simlation` -> `simulation`, lazy HTML5 `<video>` lake clip; nav highlights `Research`, breadcrumb links to `research.html`. |
 | `projects/gazebo_3rs.html` | `projects` | Synced Only | Bootstrap 5.3 + shared header/footer. |
-| `projects/cybership_guidance.html` | `projects` | Deferred Stub | Stub text intentionally preserved until Projects overhaul. |
+| `projects/cybership_guidance.html` | `projects` | Deferred Stub + Video | Stub text preserved; simulation GIF converted to lightweight `<video>` (WebM + MP4). |
 | `projects/puma_kinematics.html` | `projects` | Deferred Stub | Stub text intentionally preserved until Projects overhaul. |
 | `404.html` | `none` | Current | Custom styled 404 page using shared header/footer. |
 | `contact-details/contact-card.html` | N/A | Current | Updated headshot `images/aditya-profile.jpg`; phone number removed; Email, LinkedIn, GitHub, Google Scholar only; BS5 utilities fixed. |
@@ -50,18 +50,18 @@
 
 ---
 
-## Open Backlog
+## Completed Milestones & Open Backlog
 
-### Phase 3 (Next — Performance & Media Optimization)
-- Convert massive animated GIFs (`wp_tracking.gif` 19.78 MB, `kcs_CAD_model.gif` 6.00 MB, `as5570_final.gif` 3.29 MB) to MP4/WebM HTML5 `<video controls loading="lazy" autoplay loop muted playsinline preload="metadata">` with `prefers-reduced-motion` support and `IntersectionObserver` fallback.
-- Compress oversized PNGs (`oceans22_certificate.png` 1.65 MB, `vrx_team.png` 1.46 MB) to WebP/JPEG and align all `width`/`height` HTML attributes with true asset dimensions.
-- Delete ~12 MB of unreferenced dead assets (`images/vrx_team.HEIC`, `images/guidance_eps.eps`, `videos/as5570_tracking.gif`, `images/VRX_sample_image.png`, `images/resume_ss.png`, `images/IIT-M logo.png`, `images/IITM_Logo.jpg`, `images/KVLCC.jpg`, `pdf/robo.pdf`, and `images/IIT_Madras_Logo.svg.png` if no longer referenced).
+### Phase 3 (Completed 2026-11-27)
+- Replaced 29 MB of animated GIFs (`wp_tracking.gif`, `kcs_CAD_model.gif`, `as5570_final.gif`) with lazy-loaded HTML5 `<video>` clips (`wp_tracking.mp4` 1.16 MB, `kcs_CAD_model.mp4` 631 KB, `as5570_final.webm`/`.mp4` 25/32 KB) + JPEG posters + `js/media.js` (`prefers-reduced-motion` + `IntersectionObserver` fallback).
+- Compressed `oceans22_certificate.png` (1.65 MB -> 213 KB `.jpg`) and `vrx_team.png` (1.46 MB -> 238 KB `.jpg`).
+- Deleted 18 replaced and dead legacy files (~44 MB reclaimed) and added `.gitignore`.
 
-### Phase 4 (Deployment & Git Cleanup)
-- Merge finalized `feature/ui-ux-seo-optimization` branch into `master`.
-- In GitHub Repository Settings -> Pages, switch **Source** from *Deploy from a branch* to **GitHub Actions** so `.github/workflows/deploy-pages.yml` handles publishing.
-- Trigger `.github/workflows/update-citations.yml` via `workflow_dispatch` on `master` to verify automated Scholar sync.
-- Prune obsolete 2025 branches (`task/navbar-update`, `task/update-projects-page`, old remote `task/*`) and old stashes.
+### Phase 4 (PR Ready — Pending User Review & Merge on GitHub)
+- **Open Pull Request**: `feature/ui-ux-seo-optimization` -> `master` on GitHub (`compare/master...feature/ui-ux-seo-optimization`).
+- **One-Time GitHub Settings**: In Repository **Settings → Pages**, switch **Source** from *Deploy from a branch* to **GitHub Actions** so `.github/workflows/deploy-pages.yml` deploys `_site/` on merge to `master`.
+- **Post-Merge Verification**: Confirm live rendering at `https://adityajadhav99.github.io/` and run `.github/workflows/update-citations.yml` via `workflow_dispatch`.
+- **Optional Post-Merge Cleanup**: Prune obsolete 2025 branches (`task/navbar-update`, `task/update-projects-page`, old remote `task/*`) and old stashes after `master` is verified live.
 
 ### Future / User Action Items
 - **User TODO**: Update `pdf/CV_Aditya_Jadhav.pdf` title from *Senior Engineer* to *Specialist* (and optionally remove the student-era MAV Lab page footer).

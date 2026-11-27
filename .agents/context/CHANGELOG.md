@@ -4,6 +4,21 @@ All notable edits, architectural updates, and verification runs are recorded her
 
 ---
 
+## 2026-11-27 (Update 3) — Phase 3 Media Optimization & Phase 4 PR Release Preparation
+
+- **Branch**: `feature/ui-ux-seo-optimization` (committed & pushed for Pull Request into `master`).
+- **GIF-to-Video Migration & Motion Accessibility**:
+  - Encoded `videos/wp_tracking.gif` (19.78 MB) -> `videos/wp_tracking.mp4` (1.16 MB) + `images/wp_tracking_poster.jpg` (39.5 KB); `videos/kcs_CAD_model.gif` (6.00 MB) -> `videos/kcs_CAD_model.mp4` (631.4 KB) + `images/kcs_cad_poster.jpg` (22.9 KB); and `videos/as5570_final.gif` (3.29 MB) -> `videos/as5570_final.webm` (25.1 KB) / `videos/as5570_final.mp4` (31.7 KB) + `images/as5570_final_poster.jpg` (14.6 KB).
+  - Added `js/media.js` enforcing `@media (prefers-reduced-motion: reduce)` pause controls and an `IntersectionObserver` lazy-load fallback for browsers without native `<video loading="lazy">`.
+  - Updated `projects/kcs_waypoint_tracking.html`, `projects/kcs_project.html`, `projects/cybership_guidance.html`, `research.html`, `projects.html`, `css/image_centering.css`, and `css/styles.css`.
+- **Image Compression & Dead Asset Cleanup (~44 MB Reclaimed)**:
+  - Compressed `images/oceans22_certificate.png` (1.65 MB -> `oceans22_certificate.jpg`, 212.8 KB) and `images/vrx_team.png` (1.46 MB -> `vrx_team.jpg`, 238.1 KB) and updated `competitions.html`.
+  - Deleted 18 replaced/unreferenced assets (replaced GIFs/PNGs, `vrx_team.HEIC`, `guidance_eps.eps`, unused `as5570_tracking*`, unused IITM/KVLCC/VRX/colregs images, and `pdf/robo.pdf`).
+- **Repo & PR Workflow Governance**:
+  - Added `.gitignore`, documented the feature-branch PR workflow in `AGENTS.md`, updated `audit_site.py` & `media-optimization/SKILL.md` with distinct `< 500 KB` image and `< 2 MB` video warning budgets, and prepared `feature/ui-ux-seo-optimization` for Pull Request review into `master`.
+
+---
+
 ## 2026-11-27 (Update 2) — APF Collision Avoidance Research Revamp & Profile Headshot Replacement
 
 - **Branch**: `feature/ui-ux-seo-optimization` (verified with 0 audit errors).

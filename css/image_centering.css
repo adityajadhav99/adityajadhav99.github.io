@@ -19,7 +19,8 @@
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.image-container img {
+.image-container img,
+.image-container video {
     max-width: 100%;
     height: auto;
     min-width: 0;

@@ -476,10 +476,17 @@ main {
     box-shadow: var(--shadow-sm);
 }
 
-/* Images & Captions */
+/* Images, Videos & Captions */
 img {
     max-width: 100%;
     height: auto;
+    display: block;
+}
+
+.card-media-video {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
     display: block;
 }
 

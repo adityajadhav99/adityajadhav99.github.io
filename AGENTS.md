@@ -48,3 +48,10 @@ python .agents/skills/site-audit/scripts/audit_site.py
 ```
 
 Both commands must pass with exit code `0`.
+
+## Git & Pull Request Workflow
+
+- Always develop and test changes on a feature branch (e.g., `feature/ui-ux-seo-optimization`), never committing directly to `master`.
+- After verifying `sync_partials.py --check` and `audit_site.py`, commit on the feature branch, push to `origin`, and open a Pull Request into `master`.
+- Merging into `master` automatically triggers `.github/workflows/deploy-pages.yml` to publish only the public website assets to GitHub Pages.
+

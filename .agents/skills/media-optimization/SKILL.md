@@ -24,7 +24,7 @@ Follow these rules whenever adding new visuals or executing Phase 3 media compre
 
 ## Animated Simulations & Videos (Replacing Heavy GIFs)
 
-1. **Format**: Convert multi-megabyte `.gif` animations into `.mp4` (H.264) + `.webm` (VP9) alongside a lightweight static `.webp`/`.jpg` poster frame.
+1. **Format**: Convert multi-megabyte `.gif` animations into `.mp4` (H.264) and/or `.webm` (VP9) alongside a lightweight static `.webp`/`.jpg` poster frame. Target `< 2 MB` per video (`audit_site.py` warns above `2 MB` for `.mp4`/`.webm` and above `500 KB` for images).
 2. **HTML `<video>` Template**:
    ```html
    <video controls loading="lazy" autoplay loop muted playsinline preload="metadata" width="600" height="400" poster="../images/poster.webp">
