@@ -146,7 +146,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 .finally(() => {
                     checksCompleted++;
                     if (checksCompleted === dois.length && extraCitations > 0 && totalCitationsEl) {
-                        const newTotal = (cachedData.total_citations || 53) + extraCitations;
+                        const newTotal = (cachedData.total_citations || 61) + extraCitations;
                         animateCounter(totalCitationsEl, newTotal);
                     }
                 });

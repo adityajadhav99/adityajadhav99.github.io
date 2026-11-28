@@ -100,6 +100,25 @@ def fetch_from_openalex(doi):
         return None
 
 
+def metrics_changed(prev, new_total, new_h, new_i10, new_papers):
+    """Return True only when at least one citation metric or paper entry differs from prev."""
+    if not prev:
+        return True
+    if (
+        prev.get("total_citations") != new_total
+        or prev.get("h_index") != new_h
+        or prev.get("i10_index") != new_i10
+    ):
+        return True
+    prev_papers = prev.get("papers", {})
+    if set(prev_papers.keys()) != set(new_papers.keys()):
+        return True
+    for doi, pmeta in new_papers.items():
+        if prev_papers.get(doi, {}).get("citations") != pmeta.get("citations"):
+            return True
+    return False
+
+
 def main():
     # Load current cached data if available
     current_data = {}
@@ -115,21 +134,22 @@ def main():
     total_citations = current_data.get("total_citations", 51)
     h_index = current_data.get("h_index", 2)
     i10_index = current_data.get("i10_index", 1)
-    papers_data = current_data.get("papers", {})
+    papers_data = {k: v.copy() for k, v in current_data.get("papers", {}).items()}
 
     if scholar_res.get("success") and scholar_res.get("total_citations") is not None:
+        print("Fetched live counts from Google Scholar.")
         total_citations = scholar_res["total_citations"]
         if scholar_res.get("h_index") is not None:
             h_index = scholar_res["h_index"]
         if scholar_res.get("i10_index") is not None:
             i10_index = scholar_res["i10_index"]
-        
+
         for doi, count in scholar_res.get("paper_citations", {}).items():
             if doi not in papers_data:
                 papers_data[doi] = KNOWN_PAPERS[doi].copy()
             papers_data[doi]["citations"] = count
     else:
-        print("Using OpenAlex / fallback checking...")
+        print("Google Scholar unavailable or rate-limited; using OpenAlex / cached counts.")
         computed_total = 0
         for doi, meta in KNOWN_PAPERS.items():
             alex_count = fetch_from_openalex(doi)
@@ -152,6 +172,12 @@ def main():
             del papers_data[doi]["title_keyword"]
         if "default_cites" in papers_data[doi]:
             del papers_data[doi]["default_cites"]
+
+    if os.path.exists(DATA_FILE) and not metrics_changed(
+        current_data, total_citations, h_index, i10_index, papers_data
+    ):
+        print("Citation metrics unchanged; skipping write to data/citations.json.")
+        return
 
     updated_record = {
         "last_updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
