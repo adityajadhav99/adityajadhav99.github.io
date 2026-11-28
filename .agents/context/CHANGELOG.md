@@ -4,6 +4,19 @@ All notable edits, architectural updates, and verification runs are recorded her
 
 ---
 
+## 2026-11-28 — Fix Automated Pages Redeploy on Citation Sync & Update to 61 Citations
+
+- **Branch**: `fix/auto-deploy-citations` (branched from `master` at `856f357`, after PR #9 `30c0756`).
+- **CI/CD & Scraper Fixes**:
+  - Updated `.github/workflows/deploy-pages.yml` with `workflow_call:` and explicit `ref: master` checkout so reusable calls always deploy the newest commit on `master`.
+  - Updated `.github/workflows/update-citations.yml`: restricted `push:` trigger to `branches: [master]`, removed `[skip ci]` from bot commits, exposed `steps.commit.outputs.changed`, and added a `deploy-pages` job calling `./.github/workflows/deploy-pages.yml` whenever `data/citations.json` actually changes (overcoming GitHub Actions' restriction that `GITHUB_TOKEN` pushes never trigger `on: push` workflows).
+  - Updated `scripts/fetch_citations.py` (`metrics_changed(...)`) to skip rewriting `data/citations.json` when metrics are unchanged—eliminating empty timestamp-only commits and unnecessary Pages deploys—and clarified log messages when Google Scholar rate-limits cloud runner IPs.
+- **Live Citation Refresh (`61` Total)**:
+  - Ran `scripts/fetch_citations.py` locally to sync `data/citations.json` (`61` total citations, `h-index: 2`, `i10-index: 2`; *Ocean Engineering*: `50`, *ASME OMAE 2023*: `11`).
+  - Updated static fallback numbers in `publications.html` (`61`, `50`, `11`, `Last Updated: Nov 2026`), `js/citations.js` (`61`), and `index.html` (`60+ Citations • 2 Papers`).
+
+---
+
 ## 2026-11-27 (Update 3) — Phase 3 Media Optimization & Phase 4 PR Release Preparation
 
 - **Branch**: `feature/ui-ux-seo-optimization` (committed & pushed for Pull Request into `master`).

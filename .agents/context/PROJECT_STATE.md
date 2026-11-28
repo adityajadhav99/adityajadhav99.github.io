@@ -1,9 +1,9 @@
 # Project State Dashboard
 
 **Repository**: `adityajadhav99/adityajadhav99.github.io` (`d:\website`)  
-**Last Updated**: 2026-11-27  
-**Active Working Branch**: `feature/ui-ux-seo-optimization`  
-**Live Production Branch**: `master` (still at Oct 2025 commit `43bdf59` — awaiting Phase 3/4 release merge)
+**Last Updated**: 2026-11-28  
+**Active Working Branch**: `fix/auto-deploy-citations`  
+**Live Production Branch**: `master` (PR #9 deployed via GitHub Actions Pages at `https://adityajadhav99.github.io/`)
 
 ---
 
@@ -11,8 +11,9 @@
 
 | Branch | Status | Notes |
 | :--- | :--- | :--- |
-| `feature/ui-ux-seo-optimization` | **Active (HEAD)** | Phases 1–3 complete (UI/UX, SEO, live citations, Bootstrap 5.3 CSS-only, APF revamp, media optimization, agent workspace, GitHub Actions Pages workflow); pushed for PR into `master`. |
-| `master` | **Live / Awaiting PR Merge** | Currently serves the Oct 2025 site (`43bdf59`). Ready for Pull Request review, merge, and GitHub Actions Pages deployment. |
+| `fix/auto-deploy-citations` | **Active (HEAD)** | Fixes `update-citations.yml` -> `deploy-pages.yml` (`workflow_call`), stops timestamp-only bot commits in `fetch_citations.py`, restricts CI push trigger to `master`, and syncs live `61` citations (`50` + `11`). |
+| `master` | **Live (PR #9 Merged)** | Serving Phases 1–3 via GitHub Actions Pages (`30c0756` + citation sync commits). |
+| `feature/ui-ux-seo-optimization` | **Merged (PR #9)** | Merged into `master`; safe to delete once no longer needed. |
 | `origin/feature/personal-life` | **Deferred (DO NOT MERGE)** | Contains incomplete `journey.html` + gallery (~24.5 MB). Explicitly deferred by user; also contains wrong timeline dates (2017/2022 instead of 2018/2023) and unverified essays. |
 | `task/navbar-update`, `task/update-projects-page`, old `origin/task/*`, `refs/stash` | **Obsolete** | Legacy 2025 task branches and stashes slated for cleanup in Phase 4. |
 
@@ -57,11 +58,10 @@
 - Compressed `oceans22_certificate.png` (1.65 MB -> 213 KB `.jpg`) and `vrx_team.png` (1.46 MB -> 238 KB `.jpg`).
 - Deleted 18 replaced and dead legacy files (~44 MB reclaimed) and added `.gitignore`.
 
-### Phase 4 (PR Ready — Pending User Review & Merge on GitHub)
-- **Open Pull Request**: `feature/ui-ux-seo-optimization` -> `master` on GitHub (`compare/master...feature/ui-ux-seo-optimization`).
-- **One-Time GitHub Settings**: In Repository **Settings → Pages**, switch **Source** from *Deploy from a branch* to **GitHub Actions** so `.github/workflows/deploy-pages.yml` deploys `_site/` on merge to `master`.
-- **Post-Merge Verification**: Confirm live rendering at `https://adityajadhav99.github.io/` and run `.github/workflows/update-citations.yml` via `workflow_dispatch`.
-- **Optional Post-Merge Cleanup**: Prune obsolete 2025 branches (`task/navbar-update`, `task/update-projects-page`, old remote `task/*`) and old stashes after `master` is verified live.
+### Phase 4 (PR #9 Merged — Auto-Deploy Fix Pending PR)
+- **Merged**: PR #9 (`feature/ui-ux-seo-optimization` -> `master`) deployed the modernized site via GitHub Actions Pages.
+- **Open Fix PR**: `fix/auto-deploy-citations` -> `master` adds `workflow_call` from `update-citations.yml` to `deploy-pages.yml`, prevents timestamp-only `citations.json` commits when counts are unchanged, and refreshes static/cached counts to `61` (`50` + `11`).
+- **Optional Post-Merge Cleanup**: Prune merged/obsolete branches (`feature/ui-ux-seo-optimization`, `fix/auto-deploy-citations`, `task/navbar-update`, `task/update-projects-page`) and old stashes after verifying live `61` citations.
 
 ### Future / User Action Items
 - **User TODO**: Update `pdf/CV_Aditya_Jadhav.pdf` title from *Senior Engineer* to *Specialist* (and optionally remove the student-era MAV Lab page footer).
