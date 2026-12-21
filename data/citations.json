@@ -1,9 +1,9 @@
 {
-  "last_updated": "2026-12-17T10:50:42Z",
+  "last_updated": "2026-12-21T11:37:23Z",
   "author": "Aditya Kailas Jadhav",
   "scholar_user_id": "gYYQk30AAAAJ",
   "scholar_profile_url": "https://scholar.google.com/citations?user=gYYQk30AAAAJ&hl=en",
-  "total_citations": 63,
+  "total_citations": 64,
   "h_index": 2,
   "i10_index": 2,
   "papers": {
@@ -17,7 +17,7 @@
     "10.1115/OMAE2023-104644": {
       "id": "omae-2023",
       "title": "Data Driven Identification of Ship Maneuvering Coefficients",
-      "citations": 12,
+      "citations": 13,
       "scholar_view_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=gYYQk30AAAAJ&citation_for_view=gYYQk30AAAAJ:qjMakFHDy7sC",
       "scholar_cites_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=13141983219490277131"
     }
